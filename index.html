@@ -6,114 +6,448 @@
 <meta name="theme-color" content="#071321">
 <title>RAW BLUE — MEDIA STUDIO</title>
 <style>
-:root{color-scheme:dark;--bg:#071321;--panel:#10263b;--line:#168ac0;--cyan:#55caff;--muted:#91b8cb}
+:root{
+ --bg:#071321;--panel:#10263b;
+ --cyan:#55caff;--muted:#91b8cb;
+}
 *{box-sizing:border-box}
-body{margin:0;padding:24px 14px;background:radial-gradient(ellipse at top,#12324b 0,#071321 58%);color:#d9f3ff;font-family:Arial,sans-serif;min-height:100vh}
+body{
+ margin:0;padding:24px 14px;
+ background:radial-gradient(ellipse at top,#12324b 0,#071321 58%);
+ color:#d9f3ff;font-family:Arial,sans-serif;min-height:100vh
+}
 main{max-width:760px;margin:auto}
-header{padding:10px 4px 20px;text-align:center}
-h1{font-size:clamp(24px,5vw,36px);margin:8px 0;color:var(--cyan);letter-spacing:1px}
-header p{color:var(--muted);margin:8px 0}
-.panel{padding:18px;margin:14px 0;background:linear-gradient(145deg,#102b43,#0b1c2d);border:1px solid #20516b;border-radius:14px;box-shadow:0 12px 30px #0005}
+header{text-align:center;padding:10px 4px 20px}
+h1{font-size:clamp(24px,5vw,36px);color:var(--cyan)}
+header p{color:var(--muted)}
+.panel{
+ padding:18px;margin:14px 0;
+ background:linear-gradient(145deg,#102b43,#0b1c2d);
+ border:1px solid #20516b;border-radius:14px;
+ box-shadow:0 12px 30px #0005
+}
 h2{font-size:18px;color:var(--cyan);margin:0 0 12px}
-input[type=text],input[type=file]{width:100%;padding:13px;margin:7px 0;background:#071321;color:white;border:1px solid #277da4;border-radius:8px}
-button,.download{display:inline-block;padding:12px 16px;margin:6px 6px 0 0;background:#087eae;color:white;border:0;border-radius:8px;font-weight:bold;cursor:pointer;text-decoration:none}
+input[type=text],input[type=file]{
+ width:100%;padding:13px;margin:7px 0;
+ background:#071321;color:white;
+ border:1px solid #277da4;border-radius:8px
+}
+button,.download{
+ display:inline-block;padding:12px 16px;margin:6px 6px 0 0;
+ background:#087eae;color:white;border:0;
+ border-radius:8px;font-weight:bold;cursor:pointer;
+ text-decoration:none
+}
 button:hover,.download:hover{background:#10a2d8}
 button.secondary{background:#29465d}
+button:disabled{opacity:.5;cursor:not-allowed}
 iframe{width:100%;aspect-ratio:16/9;margin-top:12px;border:1px solid #1b6d91;border-radius:9px}
 audio{width:100%;margin-top:12px}
-.status{font-size:12px;color:#80cce9;margin-top:12px;min-height:16px}
-.track{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid #20516b}
-.track span{overflow-wrap:anywhere}
-.track button{margin:0;white-space:nowrap}
+.status{font-size:12px;color:#80cce9;margin-top:12px;min-height:20px}
+.track{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid #20516b}
+.track span{overflow-wrap:anywhere;flex:1}
+.track button{margin:3px}
 .small{font-size:12px;color:var(--muted);line-height:1.5}
 footer{text-align:center;color:#7199ad;font-size:12px;padding:16px}
-@media(max-width:480px){.track{align-items:flex-start;flex-direction:column}.track button{width:100%}}
+.rec-indicator{color:#ff7373;font-weight:bold}
+@media(max-width:480px){
+ .track{align-items:flex-start;flex-direction:column}
+ .track button{width:100%}
+}
 </style>
 </head>
 <body>
 <main>
+
 <header>
-  <div aria-hidden="true" style="font-size:34px">▶ ◈ 🎧</div>
-  <h1>RAW BLUE — MEDIA STUDIO</h1>
-  <p>Twoje miejsce na muzykę, nagrania i dobre brzmienia.</p>
+ <div style="font-size:34px">▶ ◈ 🎧</div>
+ <h1>RAW BLUE — MEDIA STUDIO</h1>
+ <p>Twoje miejsce na muzykę, nagrania i dobre brzmienia.</p>
 </header>
 
 <section class="panel">
-  <h2>▶ YOUTUBE PLAYER</h2>
-  <input id="url" type="text" placeholder="Wklej link do filmu lub muzyki na YouTube..." autocomplete="url">
-  <button id="playYoutube">▶ ODTWÓRZ</button>
-  <div id="youtubeStatus" class="status" role="status">SYSTEM READY</div>
-  <iframe id="video" title="Odtwarzacz YouTube" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
-  <p class="small">Odtwarzanie odbywa się przez oficjalny odtwarzacz YouTube. Nie pobieramy z niego plików audio.</p>
+ <h2>▶ YOUTUBE PLAYER</h2>
+ <input id="url" type="text" placeholder="Wklej link YouTube...">
+ <button id="playYoutube">▶ ODTWÓRZ</button>
+ <div id="youtubeStatus" class="status">SYSTEM READY</div>
+ <iframe id="video" title="Odtwarzacz YouTube"
+ allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+ allowfullscreen></iframe>
+ <p class="small">Odtwarzanie przez oficjalny odtwarzacz YouTube.</p>
 </section>
 
 <section class="panel">
-  <h2>♫ TWOJA MUZYKA — MP3 / AUDIO</h2>
-  <input id="audioFiles" type="file" accept="audio/*,.mp3,.wav,.m4a,.ogg" multiple>
-  <audio id="audioPlayer" controls preload="metadata"></audio>
-  <div id="audioStatus" class="status" role="status">Wybierz pliki audio z urządzenia, aby rozpocząć.</div>
-  <div id="playlist"></div>
-  <p class="small">Pliki są odtwarzane lokalnie w tej przeglądarce. Nie są wysyłane na serwer ani publikowane w internecie.</p>
+ <h2>🎙 RAW BLUE — STUDIO NAGRAŃ</h2>
+
+ <p class="small">Nagraj swój głos, melodię lub własną muzykę.</p>
+
+ <div id="recordStatus" class="status">MIKROFON GOTOWY</div>
+
+ <div id="recordTimer" style="font-size:30px;text-align:center;padding:15px">
+  00:00
+ </div>
+
+ <button id="startRecord">🔴 START NAGRANIA</button>
+ <button id="stopRecord" class="secondary" disabled>■ STOP NAGRANIA</button>
+
+ <audio id="recordPlayer" controls></audio>
+
+ <button id="saveRecording" disabled>↓ POBIERZ MP3</button>
+
+ <p class="small">
+ Wymagana zgoda na dostęp do mikrofonu.
+ Nagrania są przetwarzane lokalnie.
+ </p>
 </section>
 
-<footer>RAW BLUE — MEDIA STUDIO · Wersja demonstracyjna</footer>
+<section class="panel">
+ <h2>♫ TWOJA MUZYKA — MP3 / AUDIO</h2>
+
+ <input id="audioFiles" type="file"
+ accept="audio/*,.mp3,.wav,.m4a,.ogg,.aac,.flac" multiple>
+
+ <audio id="audioPlayer" controls preload="metadata"></audio>
+
+ <button id="downloadCurrent" disabled>↓ POBIERZ MP3</button>
+
+ <div id="audioStatus" class="status">Wybierz pliki audio.</div>
+
+ <div id="playlist"></div>
+</section>
+
+<footer>RAW BLUE — MEDIA STUDIO · RECORDING EDITION</footer>
 </main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lamejs/1.2.1/lame.min.js"></script>
+
 <script>
 const $ = id => document.getElementById(id);
+
+let tracks=[];
+let currentIndex=-1;
+let currentUrl=null;
+let converting=false;
+
+let recorder=null;
+let micStream=null;
+let recordedChunks=[];
+let recordedFile=null;
+let recordingUrl=null;
+let recordStartedAt=0;
+let timerInterval=null;
+
+// YOUTUBE
+
 function getVideoId(value){
-  try{
-    const u = new URL(value);
-    const host = u.hostname.toLowerCase().replace(/^www\./,'');
-    let id = '';
-    if(host === 'youtu.be') id = u.pathname.split('/')[1] || '';
-    else if(host === 'youtube.com' || host.endsWith('.youtube.com')){
-      id = u.searchParams.get('v') ||
-        u.pathname.match(/\/(embed|shorts|live)\/([^/?]+)/)?.[2] || '';
-    }
-    return /^[a-zA-Z0-9_-]{11}$/.test(id) ? id : '';
-  }catch{return '';}
+ try{
+  const u=new URL(value);
+  const host=u.hostname.toLowerCase().replace(/^www\./,'');
+  let id='';
+
+  if(host==='youtu.be') id=u.pathname.split('/')[1]||'';
+  else if(host==='youtube.com'||host.endsWith('.youtube.com')){
+   id=u.searchParams.get('v')||
+   u.pathname.match(/\/(embed|shorts|live)\/([^/?]+)/)?.[2]||'';
+  }
+  return /^[a-zA-Z0-9_-]{11}$/.test(id)?id:'';
+ }catch{return '';}
 }
+
 $('playYoutube').addEventListener('click',()=>{
-  const id = getVideoId($('url').value.trim());
-  if(!id){$('youtubeStatus').textContent='BŁĄD — WKLEJ PRAWIDŁOWY LINK YOUTUBE';return;}
-  $('video').src = 'https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1';
-  $('youtubeStatus').textContent='FILM ZAŁADOWANY — UŻYJ STEROWANIA ODTWARZACZA';
+ const id=getVideoId($('url').value.trim());
+ if(!id){
+  $('youtubeStatus').textContent='BŁĄD LINKU YOUTUBE';
+  return;
+ }
+ $('video').src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1';
+ $('youtubeStatus').textContent='FILM ZAŁADOWANY';
 });
 
-let tracks = [], currentUrl = null;
-$('audioFiles').addEventListener('change', event=>{
-  const files = Array.from(event.target.files || []).filter(f=>f.type.startsWith('audio/') || /\.(mp3|wav|m4a|ogg|aac|flac)$/i.test(f.name));
-  if(!files.length){$('audioStatus').textContent='Nie wybrano obsługiwanych plików audio.';return;}
-  tracks = tracks.concat(files);
-  renderPlaylist();
-  if(!$('audioPlayer').src) playTrack(tracks.length-files.length);
-  $('audioStatus').textContent='Dodano '+files.length+' plik(ów) do listy.';
+// MIKROFON — NAGRYWANIE
+
+function updateTimer(){
+ const seconds=Math.floor((Date.now()-recordStartedAt)/1000);
+ const minutes=String(Math.floor(seconds/60)).padStart(2,'0');
+ const remainder=String(seconds%60).padStart(2,'0');
+ $('recordTimer').textContent=minutes+':'+remainder;
+}
+
+$('startRecord').addEventListener('click',async()=>{
+ if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){
+  $('recordStatus').textContent='PRZEGLĄDARKA NIE OBSŁUGUJE NAGRYWANIA.';
+  return;
+ }
+
+ try{
+  micStream=await navigator.mediaDevices.getUserMedia({audio:true});
+
+  let mimeType='';
+  if(MediaRecorder.isTypeSupported('audio/webm;codecs=opus')){
+   mimeType='audio/webm;codecs=opus';
+  }else if(MediaRecorder.isTypeSupported('audio/ogg;codecs=opus')){
+   mimeType='audio/ogg;codecs=opus';
+  }
+
+  recorder=mimeType?
+   new MediaRecorder(micStream,{mimeType}):
+   new MediaRecorder(micStream);
+
+  recordedChunks=[];
+
+  recorder.ondataavailable=event=>{
+   if(event.data.size>0)recordedChunks.push(event.data);
+  };
+
+  recorder.onstop=()=>{
+   const blob=new Blob(recordedChunks,{type:recorder.mimeType||'audio/webm'});
+   const extension=blob.type.includes('ogg')?'ogg':'webm';
+
+   recordedFile=new File(
+    [blob],
+    'RAW-BLUE-NAGRANIE-'+Date.now()+'.'+extension,
+    {type:blob.type}
+   );
+
+   if(recordingUrl)URL.revokeObjectURL(recordingUrl);
+   recordingUrl=URL.createObjectURL(blob);
+
+   $('recordPlayer').src=recordingUrl;
+   $('saveRecording').disabled=false;
+
+   tracks.push(recordedFile);
+   currentIndex=tracks.length-1;
+   renderPlaylist();
+
+   $('recordStatus').textContent='NAGRANIE GOTOWE — MOŻESZ ODTWORZYĆ LUB POBRAĆ MP3';
+
+   if(micStream){
+    micStream.getTracks().forEach(track=>track.stop());
+    micStream=null;
+   }
+  };
+
+  recorder.start(250);
+  recordStartedAt=Date.now();
+  updateTimer();
+
+  timerInterval=setInterval(updateTimer,1000);
+
+  $('startRecord').disabled=true;
+  $('stopRecord').disabled=false;
+  $('saveRecording').disabled=true;
+
+  $('recordStatus').innerHTML='<span class="rec-indicator">● TRWA NAGRYWANIE</span>';
+
+ }catch(error){
+  $('recordStatus').textContent='BRAK DOSTĘPU DO MIKROFONU: '+error.message;
+  if(micStream){
+   micStream.getTracks().forEach(t=>t.stop());
+   micStream=null;
+  }
+ }
 });
+
+$('stopRecord').addEventListener('click',()=>{
+ if(!recorder||recorder.state==='inactive')return;
+
+ recorder.stop();
+ clearInterval(timerInterval);
+
+ $('startRecord').disabled=false;
+ $('stopRecord').disabled=true;
+ $('recordStatus').textContent='ZAPISYWANIE NAGRANIA...';
+});
+
+// POBIERANIE NAGRANIA JAKO MP3
+
+$('saveRecording').addEventListener('click',()=>{
+ if(recordedFile){
+  const index=tracks.indexOf(recordedFile);
+  if(index>=0)downloadMP3(index);
+ }
+});
+
+// WCZYTYWANIE PLIKÓW
+
+$('audioFiles').addEventListener('change',event=>{
+ const files=Array.from(event.target.files||[]).filter(f=>
+  f.type.startsWith('audio/')||
+  /\.(mp3|wav|m4a|ogg|aac|flac)$/i.test(f.name)
+ );
+
+ if(!files.length){
+  $('audioStatus').textContent='NIE WYBRANO PLIKÓW AUDIO';
+  return;
+ }
+
+ const firstNew=tracks.length;
+ tracks=tracks.concat(files);
+ renderPlaylist();
+
+ if(currentIndex===-1)playTrack(firstNew);
+
+ $('audioStatus').textContent='DODANO '+files.length+' PLIK(ÓW)';
+ event.target.value='';
+});
+
+// ODTWARZANIE
+
 function playTrack(index){
-  const file = tracks[index];
-  if(!file)return;
-  if(currentUrl)URL.revokeObjectURL(currentUrl);
-  currentUrl = URL.createObjectURL(file);
-  $('audioPlayer').src = currentUrl;
-  $('audioPlayer').play().catch(()=>{});
-  $('audioStatus').textContent='Teraz odtwarzane: '+file.name;
-  renderPlaylist(index);
+ const file=tracks[index];
+ if(!file)return;
+
+ if(currentUrl)URL.revokeObjectURL(currentUrl);
+
+ currentIndex=index;
+ currentUrl=URL.createObjectURL(file);
+
+ $('audioPlayer').src=currentUrl;
+ $('audioPlayer').play().catch(()=>{});
+
+ $('audioStatus').textContent='TERAZ ODTWARZANE: '+file.name;
+ $('downloadCurrent').disabled=false;
+
+ renderPlaylist();
 }
-function renderPlaylist(active=-1){
-  const list=$('playlist');list.replaceChildren();
-  tracks.forEach((file,index)=>{
-    const row=document.createElement('div');row.className='track';
-    const name=document.createElement('span');name.textContent=(index+1)+'. '+file.name;
-    const controls=document.createElement('div');
-    const play=document.createElement('button');play.textContent=index===active?'▶ ODTWARZASZ':'▶ ODTWÓRZ';
-    play.addEventListener('click',()=>playTrack(index));
-    const download=document.createElement('a');download.className='download';download.textContent='↓ ZAPISZ PLIK';download.href=URL.createObjectURL(file);download.download=file.name;
-    controls.append(play,download);row.append(name,controls);list.append(row);
-  });
+
+// PLAYLISTA
+
+function renderPlaylist(){
+ const list=$('playlist');
+ list.replaceChildren();
+
+ tracks.forEach((file,index)=>{
+  const row=document.createElement('div');
+  row.className='track';
+
+  const name=document.createElement('span');
+  name.textContent=(index+1)+'. '+file.name;
+
+  const controls=document.createElement('div');
+
+  const play=document.createElement('button');
+  play.textContent=index===currentIndex?'▶ ODTWARZASZ':'▶ ODTWÓRZ';
+  play.addEventListener('click',()=>playTrack(index));
+
+  const download=document.createElement('button');
+  download.textContent='↓ POBIERZ MP3';
+  download.addEventListener('click',()=>downloadMP3(index));
+
+  controls.append(play,download);
+  row.append(name,controls);
+  list.append(row);
+ });
 }
+
+// KONWERSJA DO MP3
+
+async function downloadMP3(index){
+ if(converting)return;
+
+ const file=tracks[index];
+ if(!file)return;
+
+ converting=true;
+ $('audioStatus').textContent='PRZYGOTOWUJĘ MP3...';
+ $('downloadCurrent').disabled=true;
+ $('saveRecording').disabled=true;
+
+ try{
+  if(/\.mp3$/i.test(file.name)||file.type==='audio/mpeg'){
+   saveBlob(file,file.name);
+   $('audioStatus').textContent='GOTOWE — POBRANO MP3';
+   return;
+  }
+
+  if(!window.lamejs)throw new Error('NIE ZAŁADOWANO KODERA MP3');
+
+  const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+  if(!AudioContextClass)throw new Error('BRAK OBSŁUGI AUDIO');
+
+  const context=new AudioContextClass();
+
+  try{
+   const buffer=await context.decodeAudioData(await file.arrayBuffer());
+   const channels=Math.min(buffer.numberOfChannels,2);
+   const encoder=new lamejs.Mp3Encoder(channels,buffer.sampleRate,128);
+
+   const left=buffer.getChannelData(0);
+   const right=channels===2?buffer.getChannelData(1):null;
+
+   const chunks=[];
+   const blockSize=1152;
+
+   function toInt16(data,start,end){
+    const result=new Int16Array(end-start);
+    for(let i=0;i<result.length;i++){
+     const sample=Math.max(-1,Math.min(1,data[start+i]));
+     result[i]=sample<0?sample*32768:sample*32767;
+    }
+    return result;
+   }
+
+   for(let i=0;i<left.length;i+=blockSize){
+    const end=Math.min(i+blockSize,left.length);
+    const l=toInt16(left,i,end);
+
+    const encoded=channels===2?
+     encoder.encodeBuffer(l,toInt16(right,i,end)):
+     encoder.encodeBuffer(l);
+
+    if(encoded.length)chunks.push(new Uint8Array(encoded));
+   }
+
+   const final=encoder.flush();
+   if(final.length)chunks.push(new Uint8Array(final));
+
+   const mp3=new Blob(chunks,{type:'audio/mpeg'});
+   const name=file.name.replace(/\.[^.]+$/,'')+'.mp3';
+
+   saveBlob(mp3,name);
+   $('audioStatus').textContent='GOTOWE — PLIK MP3 POBRANY';
+
+  }finally{
+   await context.close();
+  }
+
+ }catch(error){
+  console.error(error);
+  $('audioStatus').textContent='BŁĄD: '+error.message;
+ }finally{
+  converting=false;
+  $('downloadCurrent').disabled=currentIndex===-1;
+  $('saveRecording').disabled=!recordedFile;
+ }
+}
+
+function saveBlob(blob,filename){
+ const url=URL.createObjectURL(blob);
+ const link=document.createElement('a');
+ link.href=url;
+ link.download=filename;
+ document.body.appendChild(link);
+ link.click();
+ link.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),60000);
+}
+
+$('downloadCurrent').addEventListener('click',()=>{
+ if(currentIndex>=0)downloadMP3(currentIndex);
+});
+
 $('audioPlayer').addEventListener('ended',()=>{
-  const index=tracks.findIndex(f=>f.name===$('audioPlayer').dataset.name);
-  if(index>=0 && index+1<tracks.length)playTrack(index+1);
+ if(currentIndex>=0&&currentIndex+1<tracks.length){
+  playTrack(currentIndex+1);
+ }
+});
+
+// ZWOLNIENIE MIKROFONU
+
+window.addEventListener('pagehide',()=>{
+ if(timerInterval)clearInterval(timerInterval);
+ if(micStream)micStream.getTracks().forEach(t=>t.stop());
+ if(currentUrl)URL.revokeObjectURL(currentUrl);
+ if(recordingUrl)URL.revokeObjectURL(recordingUrl);
 });
 </script>
 </body>
