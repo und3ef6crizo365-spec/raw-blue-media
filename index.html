@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071321">
+<title>RAW BLUE — MEDIA STUDIO</title>
+<style>
+:root{color-scheme:dark;--bg:#071321;--panel:#10263b;--line:#168ac0;--cyan:#55caff;--muted:#91b8cb}
+*{box-sizing:border-box}
+body{margin:0;padding:24px 14px;background:radial-gradient(ellipse at top,#12324b 0,#071321 58%);color:#d9f3ff;font-family:Arial,sans-serif;min-height:100vh}
+main{max-width:760px;margin:auto}
+header{padding:10px 4px 20px;text-align:center}
+h1{font-size:clamp(24px,5vw,36px);margin:8px 0;color:var(--cyan);letter-spacing:1px}
+header p{color:var(--muted);margin:8px 0}
+.panel{padding:18px;margin:14px 0;background:linear-gradient(145deg,#102b43,#0b1c2d);border:1px solid #20516b;border-radius:14px;box-shadow:0 12px 30px #0005}
+h2{font-size:18px;color:var(--cyan);margin:0 0 12px}
+input[type=text],input[type=file]{width:100%;padding:13px;margin:7px 0;background:#071321;color:white;border:1px solid #277da4;border-radius:8px}
+button,.download{display:inline-block;padding:12px 16px;margin:6px 6px 0 0;background:#087eae;color:white;border:0;border-radius:8px;font-weight:bold;cursor:pointer;text-decoration:none}
+button:hover,.download:hover{background:#10a2d8}
+button.secondary{background:#29465d}
+iframe{width:100%;aspect-ratio:16/9;margin-top:12px;border:1px solid #1b6d91;border-radius:9px}
+audio{width:100%;margin-top:12px}
+.status{font-size:12px;color:#80cce9;margin-top:12px;min-height:16px}
+.track{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid #20516b}
+.track span{overflow-wrap:anywhere}
+.track button{margin:0;white-space:nowrap}
+.small{font-size:12px;color:var(--muted);line-height:1.5}
+footer{text-align:center;color:#7199ad;font-size:12px;padding:16px}
+@media(max-width:480px){.track{align-items:flex-start;flex-direction:column}.track button{width:100%}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div aria-hidden="true" style="font-size:34px">▶ ◈ 🎧</div>
+  <h1>RAW BLUE — MEDIA STUDIO</h1>
+  <p>Twoje miejsce na muzykę, nagrania i dobre brzmienia.</p>
+</header>
+
+<section class="panel">
+  <h2>▶ YOUTUBE PLAYER</h2>
+  <input id="url" type="text" placeholder="Wklej link do filmu lub muzyki na YouTube..." autocomplete="url">
+  <button id="playYoutube">▶ ODTWÓRZ</button>
+  <div id="youtubeStatus" class="status" role="status">SYSTEM READY</div>
+  <iframe id="video" title="Odtwarzacz YouTube" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+  <p class="small">Odtwarzanie odbywa się przez oficjalny odtwarzacz YouTube. Nie pobieramy z niego plików audio.</p>
+</section>
+
+<section class="panel">
+  <h2>♫ TWOJA MUZYKA — MP3 / AUDIO</h2>
+  <input id="audioFiles" type="file" accept="audio/*,.mp3,.wav,.m4a,.ogg" multiple>
+  <audio id="audioPlayer" controls preload="metadata"></audio>
+  <div id="audioStatus" class="status" role="status">Wybierz pliki audio z urządzenia, aby rozpocząć.</div>
+  <div id="playlist"></div>
+  <p class="small">Pliki są odtwarzane lokalnie w tej przeglądarce. Nie są wysyłane na serwer ani publikowane w internecie.</p>
+</section>
+
+<footer>RAW BLUE — MEDIA STUDIO · Wersja demonstracyjna</footer>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+function getVideoId(value){
+  try{
+    const u = new URL(value);
+    const host = u.hostname.toLowerCase().replace(/^www\./,'');
+    let id = '';
+    if(host === 'youtu.be') id = u.pathname.split('/')[1] || '';
+    else if(host === 'youtube.com' || host.endsWith('.youtube.com')){
+      id = u.searchParams.get('v') ||
+        u.pathname.match(/\/(embed|shorts|live)\/([^/?]+)/)?.[2] || '';
+    }
+    return /^[a-zA-Z0-9_-]{11}$/.test(id) ? id : '';
+  }catch{return '';}
+}
+$('playYoutube').addEventListener('click',()=>{
+  const id = getVideoId($('url').value.trim());
+  if(!id){$('youtubeStatus').textContent='BŁĄD — WKLEJ PRAWIDŁOWY LINK YOUTUBE';return;}
+  $('video').src = 'https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1';
+  $('youtubeStatus').textContent='FILM ZAŁADOWANY — UŻYJ STEROWANIA ODTWARZACZA';
+});
+
+let tracks = [], currentUrl = null;
+$('audioFiles').addEventListener('change', event=>{
+  const files = Array.from(event.target.files || []).filter(f=>f.type.startsWith('audio/') || /\.(mp3|wav|m4a|ogg|aac|flac)$/i.test(f.name));
+  if(!files.length){$('audioStatus').textContent='Nie wybrano obsługiwanych plików audio.';return;}
+  tracks = tracks.concat(files);
+  renderPlaylist();
+  if(!$('audioPlayer').src) playTrack(tracks.length-files.length);
+  $('audioStatus').textContent='Dodano '+files.length+' plik(ów) do listy.';
+});
+function playTrack(index){
+  const file = tracks[index];
+  if(!file)return;
+  if(currentUrl)URL.revokeObjectURL(currentUrl);
+  currentUrl = URL.createObjectURL(file);
+  $('audioPlayer').src = currentUrl;
+  $('audioPlayer').play().catch(()=>{});
+  $('audioStatus').textContent='Teraz odtwarzane: '+file.name;
+  renderPlaylist(index);
+}
+function renderPlaylist(active=-1){
+  const list=$('playlist');list.replaceChildren();
+  tracks.forEach((file,index)=>{
+    const row=document.createElement('div');row.className='track';
+    const name=document.createElement('span');name.textContent=(index+1)+'. '+file.name;
+    const controls=document.createElement('div');
+    const play=document.createElement('button');play.textContent=index===active?'▶ ODTWARZASZ':'▶ ODTWÓRZ';
+    play.addEventListener('click',()=>playTrack(index));
+    const download=document.createElement('a');download.className='download';download.textContent='↓ ZAPISZ PLIK';download.href=URL.createObjectURL(file);download.download=file.name;
+    controls.append(play,download);row.append(name,controls);list.append(row);
+  });
+}
+$('audioPlayer').addEventListener('ended',()=>{
+  const index=tracks.findIndex(f=>f.name===$('audioPlayer').dataset.name);
+  if(index>=0 && index+1<tracks.length)playTrack(index+1);
+});
+</script>
+</body>
+</html>
