@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pl">
 <head>
@@ -8,82 +9,53 @@
 
 <style>
 :root{
- --bg:#061323;
- --panel:#102b43;
- --cyan:#42c9ff;
- --muted:#89afc4;
- --line:#20516b;
- --green:#41e5a0;
- --red:#ff667d;
+ --bg:#061323;--panel:#102b43;--cyan:#42c9ff;
+ --muted:#89afc4;--line:#20516b;
+ --green:#41e5a0;--red:#ff667d;
 }
 *{box-sizing:border-box}
 body{
  margin:0;
  background:radial-gradient(ellipse at top,#16496b,#061323 60%);
- color:#e5f7ff;
- font-family:Arial,sans-serif;
- min-height:100vh;
+ color:#e5f7ff;font-family:Arial,sans-serif;min-height:100vh
 }
 main{max-width:1000px;margin:auto;padding:16px}
 header{text-align:center;padding:25px 10px}
 .logo{font-size:48px}
 h1{
- color:var(--cyan);
- font-size:clamp(28px,6vw,43px);
- letter-spacing:2px;
- text-shadow:0 0 20px #087eae;
+ color:var(--cyan);font-size:clamp(28px,6vw,43px);
+ letter-spacing:2px;text-shadow:0 0 20px #087eae
 }
 .subtitle{color:var(--muted)}
 .version{
- display:inline-block;
- padding:7px 14px;
- border:1px solid var(--line);
- border-radius:30px;
- color:var(--cyan);
- font-size:11px;
- letter-spacing:2px;
+ display:inline-block;padding:7px 14px;border:1px solid var(--line);
+ border-radius:30px;color:var(--cyan);font-size:11px;letter-spacing:2px
 }
 nav{
- display:flex;flex-wrap:wrap;
- justify-content:center;gap:8px;
- margin-bottom:20px;
+ display:flex;flex-wrap:wrap;justify-content:center;
+ gap:8px;margin-bottom:20px
 }
 nav a{
- color:var(--cyan);
- text-decoration:none;
- border:1px solid var(--line);
- border-radius:20px;
- padding:9px 13px;
- font-size:12px;
+ color:var(--cyan);text-decoration:none;border:1px solid var(--line);
+ border-radius:20px;padding:9px 13px;font-size:12px
 }
 .panel{
  background:linear-gradient(145deg,#102b43,#091a2c);
- border:1px solid var(--line);
- border-radius:16px;
- padding:19px;
- margin:15px 0;
- box-shadow:0 12px 35px #0005;
+ border:1px solid var(--line);border-radius:16px;
+ padding:19px;margin:15px 0;box-shadow:0 12px 35px #0005
 }
 h2{font-size:18px;color:var(--cyan);margin:0 0 15px}
 .small{font-size:12px;color:var(--muted);line-height:1.6}
 input[type=text],input[type=file],select{
- width:100%;
- padding:13px;
- margin:7px 0;
- background:#061525;
- color:white;
- border:1px solid #285d7d;
- border-radius:9px;
+ width:100%;padding:13px;margin:7px 0;
+ background:#061525;color:white;border:1px solid #285d7d;
+ border-radius:9px
 }
 button{
- padding:12px 15px;
- margin:5px 4px 5px 0;
+ padding:12px 15px;margin:5px 4px 5px 0;
  background:linear-gradient(135deg,#087eae,#07537f);
- color:white;
- border:1px solid #238eb9;
- border-radius:9px;
- font-weight:bold;
- cursor:pointer;
+ color:white;border:1px solid #238eb9;border-radius:9px;
+ font-weight:bold;cursor:pointer
 }
 button:hover{background:#10a2d8}
 button:disabled{opacity:.4;cursor:not-allowed}
@@ -92,68 +64,44 @@ button:disabled{opacity:.4;cursor:not-allowed}
 .green{background:#08694e}
 audio{width:100%;margin:12px 0}
 iframe{
- width:100%;
- aspect-ratio:16/9;
- border:1px solid var(--line);
- border-radius:12px;
- margin-top:12px;
+ width:100%;aspect-ratio:16/9;border:1px solid var(--line);
+ border-radius:12px;margin-top:12px
 }
 .status{
- color:#7dd8ff;
- font-size:12px;
- min-height:20px;
- margin:10px 0;
- overflow-wrap:anywhere;
+ color:#7dd8ff;font-size:12px;min-height:20px;
+ margin:10px 0;overflow-wrap:anywhere
 }
 .status.error{color:var(--red)}
 .status.success{color:var(--green)}
 .grid{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
- gap:12px;
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
+ gap:12px
 }
 .stat{
- background:#061728;
- border:1px solid var(--line);
- border-radius:12px;
- padding:14px;
- min-width:0;
+ background:#061728;border:1px solid var(--line);
+ border-radius:12px;padding:14px;min-width:0
 }
 .stat strong{
- display:block;
- color:var(--cyan);
- font-size:20px;
- overflow-wrap:anywhere;
+ display:block;color:var(--cyan);font-size:20px;overflow-wrap:anywhere
 }
 .track{
- display:flex;
- justify-content:space-between;
- align-items:center;
- gap:12px;
- border-top:1px solid #24445b;
- padding:12px 0;
+ display:flex;justify-content:space-between;align-items:center;
+ gap:12px;border-top:1px solid #24445b;padding:12px 0
 }
 .track-name{flex:1;overflow-wrap:anywhere;font-size:13px}
 .track-actions{display:flex;flex-wrap:wrap}
 .track-actions button{font-size:11px;padding:9px}
 .timer{
- font-size:38px;
- text-align:center;
- color:var(--cyan);
- font-weight:bold;
- padding:15px;
+ font-size:38px;text-align:center;color:var(--cyan);
+ font-weight:bold;padding:15px
 }
 .meter{
- height:9px;
- background:#061321;
- border-radius:20px;
- overflow:hidden;
- margin:12px 0;
+ height:9px;background:#061321;border-radius:20px;
+ overflow:hidden;margin:12px 0
 }
 .meter div{
- height:100%;
- width:0%;
- background:linear-gradient(90deg,#087eae,#42c9ff,#41e5a0);
+ height:100%;width:0%;
+ background:linear-gradient(90deg,#087eae,#42c9ff,#41e5a0)
 }
 input[type=range]{width:100%;accent-color:var(--cyan)}
 footer{text-align:center;color:#648ba1;padding:30px;font-size:12px}
@@ -191,28 +139,16 @@ hr{border:0;border-top:1px solid var(--line);margin:17px 0}
 <section class="panel" id="dashboard">
  <h2>◈ PANEL GŁÓWNY</h2>
  <div class="grid">
-  <div class="stat">
-   <strong id="trackCount">0</strong>
-   <span class="small">UTWORY</span>
-  </div>
-  <div class="stat">
-   <strong id="currentTrack">BRAK</strong>
-   <span class="small">AKTUALNY UTWÓR</span>
-  </div>
-  <div class="stat">
-   <strong id="studioState">READY</strong>
-   <span class="small">STATUS STUDIA</span>
-  </div>
+  <div class="stat"><strong id="trackCount">0</strong><span class="small">UTWORY</span></div>
+  <div class="stat"><strong id="currentTrack">BRAK</strong><span class="small">AKTUALNY UTWÓR</span></div>
+  <div class="stat"><strong id="studioState">READY</strong><span class="small">STATUS STUDIA</span></div>
  </div>
 </section>
 
 <section class="panel" id="player">
  <h2>♫ AUDIO PLAYER</h2>
-
  <audio id="audioPlayer" controls preload="metadata"></audio>
-
  <div class="meter"><div id="progressBar"></div></div>
-
  <div class="grid">
   <div>
    <label class="small">GŁOŚNOŚĆ</label>
@@ -229,104 +165,59 @@ hr{border:0;border-top:1px solid var(--line);margin:17px 0}
    </select>
   </div>
  </div>
-
  <button id="previous">◀ POPRZEDNI</button>
  <button id="next">NASTĘPNY ▶</button>
  <button id="downloadCurrent" disabled>↓ POBIERZ MP3</button>
-
  <div id="playerStatus" class="status">PLAYER READY</div>
 </section>
 
 <section class="panel" id="library">
  <h2>♫ MOJA BIBLIOTEKA AUDIO</h2>
-
- <input id="audioFiles" type="file"
- accept="audio/*,.mp3,.wav,.m4a,.ogg,.aac,.flac,.webm"
- multiple>
-
- <p class="small">
- Dodaj własne utwory z telefonu lub komputera.
- </p>
-
+ <input id="audioFiles" type="file" accept="audio/*,.mp3,.wav,.m4a,.ogg,.aac,.flac,.webm" multiple>
+ <p class="small">Dodaj własne utwory z telefonu lub komputera.</p>
  <div id="playlist"></div>
-
  <button class="secondary" id="clearPlaylist">WYCZYŚĆ BIBLIOTEKĘ</button>
-
  <div id="libraryStatus" class="status">BIBLIOTEKA GOTOWA</div>
 </section>
 
 <section class="panel" id="studio">
  <h2>🎙 RECORDING STUDIO</h2>
-
- <p class="small">
- Nagrywaj głos, śpiew, instrumenty i własne melodie.
- </p>
-
+ <p class="small">Nagrywaj głos, śpiew, instrumenty i własne melodie.</p>
  <div class="timer" id="recordTimer">00:00</div>
-
  <div class="meter"><div id="recordMeter"></div></div>
-
  <button class="danger" id="startRecord">● START NAGRANIA</button>
  <button class="secondary" id="pauseRecord" disabled>Ⅱ PAUZA</button>
  <button class="secondary" id="resumeRecord" disabled>▶ WZNÓW</button>
  <button class="secondary" id="stopRecord" disabled>■ STOP</button>
-
  <audio id="recordPlayer" controls></audio>
-
- <button class="green" id="saveRecording" disabled>
- ↓ POBIERZ NAGRANIE MP3
- </button>
-
+ <button class="green" id="saveRecording" disabled>↓ POBIERZ NAGRANIE MP3</button>
  <div id="recordStatus" class="status">MIKROFON GOTOWY</div>
-
- <p class="small">
- Nagrywanie wymaga zgody na dostęp do mikrofonu i połączenia HTTPS.
- </p>
+ <p class="small">Nagrywanie wymaga zgody na dostęp do mikrofonu i połączenia HTTPS.</p>
 </section>
 
 <section class="panel" id="downloader">
  <h2>↓ LINK DOWNLOADER</h2>
-
- <p class="small">
- Wklej bezpośredni adres pliku audio.
- </p>
-
- <input type="text" id="downloadUrl"
- placeholder="https://example.com/audio.mp3">
-
+ <p class="small">Wklej bezpośredni adres pliku audio.</p>
+ <input type="text" id="downloadUrl" placeholder="https://example.com/audio.mp3">
  <button id="downloadLinkButton">↓ POBIERZ AUDIO</button>
-
- <div id="downloadLinkStatus" class="status">
- OCZEKUJĘ NA LINK
- </div>
-
+ <div id="downloadLinkStatus" class="status">OCZEKUJĘ NA LINK</div>
  <p class="small">
  MP3, WAV, M4A, OGG, FLAC, AAC.
  Serwer musi pozwalać na pobieranie przez CORS.
+ Linki YouTube są rozpoznawane, ale nie są pobierane jako pliki.
  </p>
 </section>
 
 <section class="panel" id="youtube">
  <h2>▶ YOUTUBE PLAYER</h2>
-
- <input type="text" id="youtubeUrl"
- placeholder="Wklej link YouTube...">
-
+ <input type="text" id="youtubeUrl" placeholder="Wklej link YouTube...">
  <button id="playYoutube">▶ ODTWÓRZ</button>
  <button class="secondary" id="stopYoutube">■ ZATRZYMAJ</button>
-
- <div id="youtubeStatus" class="status">
- YOUTUBE PLAYER READY
- </div>
-
- <iframe id="youtubeFrame"
- title="Oficjalny odtwarzacz YouTube"
+ <div id="youtubeStatus" class="status">YOUTUBE PLAYER READY</div>
+ <iframe id="youtubeFrame" title="Oficjalny odtwarzacz YouTube"
  allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
  allowfullscreen></iframe>
-
- <p class="small">
- Odtwarzanie przez oficjalny odtwarzacz YouTube.
- </p>
+ <p class="small">Odtwarzanie przez oficjalny odtwarzacz YouTube.</p>
 </section>
 
 <section class="panel">
@@ -346,7 +237,6 @@ hr{border:0;border-top:1px solid var(--line);margin:17px 0}
  ULTIMATE 2.0<br>
  YOUR SOUND. YOUR RULES. 💙
 </footer>
-
 </main>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/lamejs/1.2.1/lame.min.js"></script>
@@ -374,9 +264,7 @@ let meterFrame=null;
 let audioContext=null;
 let analyser=null;
 
-// =================================
 // STATUS
-// =================================
 
 function setStatus(id,message,type=''){
  const el=$(id);
@@ -391,34 +279,26 @@ function safeName(name){
 function saveBlob(blob,filename){
  const url=URL.createObjectURL(blob);
  const link=document.createElement('a');
-
  link.href=url;
  link.download=safeName(filename);
-
  document.body.appendChild(link);
  link.click();
  link.remove();
-
  setTimeout(()=>URL.revokeObjectURL(url),60000);
 }
 
 function updateDashboard(){
  $('trackCount').textContent=tracks.length;
-
  $('currentTrack').textContent=
-  currentIndex>=0 ? tracks[currentIndex].name : 'BRAK';
-
+  currentIndex>=0?tracks[currentIndex].name:'BRAK';
  $('studioState').textContent=
-  recorder && recorder.state!=='inactive' ? 'REC' : 'READY';
+  recorder&&recorder.state!=='inactive'?'REC':'READY';
 }
 
-// =================================
 // PLAYER
-// =================================
 
 function playTrack(index){
  if(index<0||index>=tracks.length)return;
-
  const file=tracks[index];
 
  if(objectUrl)URL.revokeObjectURL(objectUrl);
@@ -435,7 +315,6 @@ function playTrack(index){
  });
 
  $('downloadCurrent').disabled=false;
-
  setStatus('playerStatus','ODTWARZANIE: '+file.name,'success');
 
  renderPlaylist();
@@ -466,7 +345,6 @@ $('audioPlayer').addEventListener('timeupdate',()=>{
  const audio=$('audioPlayer');
  const percent=audio.duration?
   audio.currentTime/audio.duration*100:0;
-
  $('progressBar').style.width=percent+'%';
 });
 
@@ -474,9 +352,7 @@ $('downloadCurrent').addEventListener('click',()=>{
  if(currentIndex>=0)downloadMP3(currentIndex);
 });
 
-// =================================
 // BIBLIOTEKA
-// =================================
 
 $('audioFiles').addEventListener('change',event=>{
  const files=Array.from(event.target.files||[]).filter(file=>
@@ -491,13 +367,11 @@ $('audioFiles').addEventListener('change',event=>{
 
  const first=tracks.length;
  tracks.push(...files);
-
  renderPlaylist();
 
  if(currentIndex===-1)playTrack(first);
 
  setStatus('libraryStatus','DODANO '+files.length+' PLIKÓW','success');
-
  event.target.value='';
 });
 
@@ -533,18 +407,15 @@ function renderPlaylist(){
    if(index===currentIndex){
     $('audioPlayer').pause();
     $('audioPlayer').removeAttribute('src');
-
     if(objectUrl)URL.revokeObjectURL(objectUrl);
     objectUrl=null;
     currentIndex=-1;
     $('downloadCurrent').disabled=true;
-
    }else if(index<currentIndex){
     currentIndex--;
    }
 
    tracks.splice(index,1);
-
    renderPlaylist();
    updateDashboard();
   });
@@ -566,18 +437,14 @@ $('clearPlaylist').addEventListener('click',()=>{
  objectUrl=null;
  currentIndex=-1;
  tracks=[];
-
  $('downloadCurrent').disabled=true;
 
  renderPlaylist();
  updateDashboard();
-
  setStatus('libraryStatus','BIBLIOTEKA WYCZYSZCZONA');
 });
 
-// =================================
 // KONWERSJA MP3
-// =================================
 
 async function downloadMP3(index){
  if(converting)return;
@@ -586,7 +453,6 @@ async function downloadMP3(index){
  if(!file)return;
 
  converting=true;
-
  $('downloadCurrent').disabled=true;
  $('saveRecording').disabled=true;
 
@@ -603,8 +469,7 @@ async function downloadMP3(index){
    throw new Error('NIE ZAŁADOWANO KODERA MP3. SPRAWDŹ INTERNET.');
   }
 
-  const AudioContextClass=
-   window.AudioContext||window.webkitAudioContext;
+  const AudioContextClass=window.AudioContext||window.webkitAudioContext;
 
   if(!AudioContextClass){
    throw new Error('BRAK OBSŁUGI AUDIO W PRZEGLĄDARCE.');
@@ -615,31 +480,24 @@ async function downloadMP3(index){
   try{
    const arrayBuffer=await file.arrayBuffer();
    const buffer=await context.decodeAudioData(arrayBuffer);
-
    const channels=Math.min(buffer.numberOfChannels,2);
 
    if(buffer.sampleRate<8000||buffer.sampleRate>48000){
     throw new Error('NIEOBSŁUGIWANA CZĘSTOTLIWOŚĆ PRÓBKOWANIA.');
    }
 
-   const encoder=new lamejs.Mp3Encoder(
-    channels,buffer.sampleRate,192
-   );
-
+   const encoder=new lamejs.Mp3Encoder(channels,buffer.sampleRate,192);
    const left=buffer.getChannelData(0);
    const right=channels===2?buffer.getChannelData(1):null;
-
    const chunks=[];
    const block=1152;
 
    function convertSamples(data,start,end){
     const result=new Int16Array(end-start);
-
     for(let i=0;i<result.length;i++){
      const sample=Math.max(-1,Math.min(1,data[start+i]));
      result[i]=sample<0?sample*32768:sample*32767;
     }
-
     return result;
    }
 
@@ -655,16 +513,11 @@ async function downloadMP3(index){
    }
 
    const last=encoder.flush();
-
    if(last.length)chunks.push(new Uint8Array(last));
 
    const mp3=new Blob(chunks,{type:'audio/mpeg'});
 
-   saveBlob(
-    mp3,
-    file.name.replace(/\.[^.]+$/,'')+'.mp3'
-   );
-
+   saveBlob(mp3,file.name.replace(/\.[^.]+$/,'')+'.mp3');
    setStatus('playerStatus','GOTOWE — MP3 POBRANE','success');
 
   }finally{
@@ -682,60 +535,45 @@ async function downloadMP3(index){
  }
 }
 
-// =================================
 // NAGRYWANIE
-// =================================
 
 function formatTime(seconds){
  const minutes=Math.floor(seconds/60);
  const rest=seconds%60;
-
- return String(minutes).padStart(2,'0')+':'+
-  String(rest).padStart(2,'0');
+ return String(minutes).padStart(2,'0')+':'+String(rest).padStart(2,'0');
 }
 
 function updateTimer(){
  const seconds=elapsedBeforePause+
   (recordingPaused?0:(Date.now()-recordingStart)/1000);
-
- $('recordTimer').textContent=
-  formatTime(Math.floor(seconds));
+ $('recordTimer').textContent=formatTime(Math.floor(seconds));
 }
 
 function startMeter(stream){
  try{
-  const AudioContextClass=
-   window.AudioContext||window.webkitAudioContext;
-
+  const AudioContextClass=window.AudioContext||window.webkitAudioContext;
   audioContext=new AudioContextClass();
 
   const source=audioContext.createMediaStreamSource(stream);
-
   analyser=audioContext.createAnalyser();
   analyser.fftSize=256;
-
   source.connect(analyser);
 
   const data=new Uint8Array(analyser.frequencyBinCount);
 
   function draw(){
    if(!analyser)return;
-
    analyser.getByteFrequencyData(data);
 
    let total=0;
    for(const value of data)total+=value;
 
    const average=total/data.length;
-
-   $('recordMeter').style.width=
-    Math.min(100,average/255*300)+'%';
-
+   $('recordMeter').style.width=Math.min(100,average/255*300)+'%';
    meterFrame=requestAnimationFrame(draw);
   }
 
   draw();
-
  }catch(error){
   console.warn(error);
  }
@@ -743,7 +581,6 @@ function startMeter(stream){
 
 async function stopMeter(){
  if(meterFrame)cancelAnimationFrame(meterFrame);
-
  meterFrame=null;
  analyser=null;
 
@@ -757,8 +594,7 @@ async function stopMeter(){
 }
 
 $('startRecord').addEventListener('click',async()=>{
- if(!navigator.mediaDevices?.getUserMedia||
-    !window.MediaRecorder){
+ if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){
   setStatus('recordStatus','NAGRYWANIE WYMAGA HTTPS I OBSŁUGIWANEJ PRZEGLĄDARKI','error');
   return;
  }
@@ -781,7 +617,6 @@ $('startRecord').addEventListener('click',async()=>{
   ];
 
   let mime='';
-
   for(const format of formats){
    if(MediaRecorder.isTypeSupported(format)){
     mime=format;
@@ -815,7 +650,6 @@ $('startRecord').addEventListener('click',async()=>{
    );
 
    if(recordingUrl)URL.revokeObjectURL(recordingUrl);
-
    recordingUrl=URL.createObjectURL(blob);
    $('recordPlayer').src=recordingUrl;
 
@@ -823,7 +657,6 @@ $('startRecord').addEventListener('click',async()=>{
    renderPlaylist();
 
    $('saveRecording').disabled=false;
-
    setStatus('recordStatus','NAGRANIE GOTOWE — MOŻESZ ODTWORZYĆ LUB POBRAĆ MP3','success');
 
    if(micStream){
@@ -836,13 +669,11 @@ $('startRecord').addEventListener('click',async()=>{
   };
 
   recorder.start(250);
-
   recordingStart=Date.now();
   elapsedBeforePause=0;
   recordingPaused=false;
 
   $('recordTimer').textContent='00:00';
-
   recordingTimer=setInterval(updateTimer,500);
 
   startMeter(micStream);
@@ -870,13 +701,11 @@ $('pauseRecord').addEventListener('click',()=>{
  if(!recorder||recorder.state!=='recording')return;
 
  recorder.pause();
-
  elapsedBeforePause+=(Date.now()-recordingStart)/1000;
  recordingPaused=true;
 
  $('pauseRecord').disabled=true;
  $('resumeRecord').disabled=false;
-
  setStatus('recordStatus','NAGRANIE WSTRZYMANE');
  updateTimer();
 });
@@ -885,13 +714,11 @@ $('resumeRecord').addEventListener('click',()=>{
  if(!recorder||recorder.state!=='paused')return;
 
  recorder.resume();
-
  recordingStart=Date.now();
  recordingPaused=false;
 
  $('pauseRecord').disabled=false;
  $('resumeRecord').disabled=true;
-
  setStatus('recordStatus','● NAGRYWANIE WZNOWIONE','success');
 });
 
@@ -899,7 +726,6 @@ $('stopRecord').addEventListener('click',()=>{
  if(!recorder||recorder.state==='inactive')return;
 
  recorder.stop();
-
  clearInterval(recordingTimer);
 
  $('startRecord').disabled=false;
@@ -913,15 +739,11 @@ $('stopRecord').addEventListener('click',()=>{
 
 $('saveRecording').addEventListener('click',()=>{
  if(!recordedFile)return;
-
  const index=tracks.indexOf(recordedFile);
-
  if(index>=0)downloadMP3(index);
 });
 
-// =================================
-// LINK DOWNLOADER
-// =================================
+// LINK DOWNLOADER — POPRAWIONA WERSJA
 
 $('downloadLinkButton').addEventListener('click',async()=>{
  const input=$('downloadUrl').value.trim();
@@ -937,17 +759,46 @@ $('downloadLinkButton').addEventListener('click',async()=>{
   url=new URL(input);
 
   if(!['http:','https:'].includes(url.protocol)){
-   throw new Error('NIEPRAWIDŁOWY ADRES');
+   throw new Error();
   }
-
  }catch{
   setStatus('downloadLinkStatus','NIEPRAWIDŁOWY LINK','error');
   return;
  }
 
- const button=$('downloadLinkButton');
+ const host=url.hostname.toLowerCase().replace(/^www\./,'');
 
+ const isYoutube=
+  host==='youtube.com'||
+  host==='m.youtube.com'||
+  host==='youtu.be'||
+  host==='youtube-nocookie.com';
+
+ // WYKRYWANIE YOUTUBE
+
+ if(isYoutube){
+  const id=getYoutubeId(url.href);
+
+  if(!id){
+   setStatus('downloadLinkStatus','NIEPRAWIDŁOWY LINK YOUTUBE','error');
+   return;
+  }
+
+  $('youtubeUrl').value=url.href;
+
+  setStatus(
+   'downloadLinkStatus',
+   'ROZPOZNANO LINK YOUTUBE. TEN DOWNLOADER NIE POBIERA FILMÓW Z YOUTUBE. MOŻESZ ODTWORZYĆ FILM W YOUTUBE PLAYER.',
+   'error'
+  );
+
+  $('youtube').scrollIntoView({behavior:'smooth'});
+  return;
+ }
+
+ const button=$('downloadLinkButton');
  button.disabled=true;
+
  setStatus('downloadLinkStatus','POBIERANIE PLIKU...');
 
  try{
@@ -985,7 +836,8 @@ $('downloadLinkButton').addEventListener('click',async()=>{
   }
 
   if(!/\.(mp3|wav|m4a|ogg|flac|aac|webm)$/i.test(name)){
-   name='RAW-BLUE-AUDIO.'+(extension?extension[1].toLowerCase():'mp3');
+   name='RAW-BLUE-AUDIO.'+
+    (extension?extension[1].toLowerCase():'mp3');
   }
 
   saveBlob(blob,name);
@@ -993,10 +845,11 @@ $('downloadLinkButton').addEventListener('click',async()=>{
   setStatus('downloadLinkStatus','GOTOWE — PLIK POBRANY','success');
 
  }catch(error){
+  console.error('RAW BLUE DOWNLOAD ERROR:',error);
+
   setStatus(
    'downloadLinkStatus',
-   'BŁĄD: '+error.message+
-   '. SPRAWDŹ CORS LUB LINK.',
+   'NIE UDAŁO SIĘ POBRAĆ. SERWER MOŻE BLOKOWAĆ CORS LUB LINK JEST NIEDOSTĘPNY.',
    'error'
   );
 
@@ -1005,14 +858,11 @@ $('downloadLinkButton').addEventListener('click',async()=>{
  }
 });
 
-// =================================
 // YOUTUBE
-// =================================
 
 function getYoutubeId(value){
  try{
   const url=new URL(value);
-
   const host=url.hostname.toLowerCase().replace(/^www\./,'');
 
   let id='';
@@ -1055,9 +905,7 @@ $('stopYoutube').addEventListener('click',()=>{
  setStatus('youtubeStatus','YOUTUBE PLAYER ZATRZYMANY');
 });
 
-// =================================
 // ZAMYKANIE STRONY
-// =================================
 
 window.addEventListener('pagehide',()=>{
  clearInterval(recordingTimer);
@@ -1081,6 +929,7 @@ window.addEventListener('pagehide',()=>{
 });
 
 // START
+
 renderPlaylist();
 updateDashboard();
 
